@@ -1,0 +1,21 @@
+name: iOS staging preflight
+on:
+  pull_request:
+    branches: [staging/recognition-v2]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    name: Staging preflight tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify test checkout and run the isolated policy tests
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum ops/ios_staging/preflight.py ops/ios_staging/test_preflight.py
+          python3 -B -m unittest discover -s ops/ios_staging -p test_preflight.py -v
