@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "codex/ios-v7-staging-review": false } },
   "headers": [
     {
       "source": "/sw.js",
